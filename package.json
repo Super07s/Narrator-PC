@@ -1,0 +1,19 @@
+{
+  "name": "narrator-pc",
+  "productName": "Narrator",
+  "version": "1.0.0",
+  "description": "Narrator for PC: read any text on your Windows screen aloud",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "scripts": {
+    "start": "electron app",
+    "build:win": "node tools/package-win.mjs",
+    "test": "node test/run1.js"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "pe-library": "^2.0.3",
+    "playwright-core": "^1.66.1",
+    "resedit": "^3.1.1"
+  }
+}

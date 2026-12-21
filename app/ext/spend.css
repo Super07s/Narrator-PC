@@ -1,0 +1,71 @@
+/* Narrator: spending panel (shared by player, popup and settings) */
+.sp { display: grid; gap: 14px; font-variant-numeric: lining-nums tabular-nums; }
+.sp-k { font-size: 12.5px; color: var(--quiet); }
+.sp-plan { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sp-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--well); }
+.sp-seg button {
+  height: 26px; padding: 0 10px; border: 0; border-radius: 7px; background: none;
+  color: var(--dusk); font: inherit; font-size: 13px; cursor: pointer;
+}
+.sp-seg button:hover { color: var(--vellum); }
+.sp-seg button[aria-checked="true"] { background: var(--raised); color: var(--vellum); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+
+.sp-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; }
+.sp-fig { display: grid; gap: 1px; padding: 10px 12px; border-radius: 12px; background: var(--well); min-width: 0; }
+.sp-v { font: 500 21px/1.15 "Alegreya", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; color: var(--vellum); white-space: nowrap; }
+.sp-s { font-size: 12.5px; color: var(--dusk); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-line { margin: -4px 0 0; font-size: 13px; color: var(--dusk); }
+
+.sp-limits, .sp-budget { display: grid; gap: 6px; }
+.sp-meter { display: grid; grid-template-columns: 72px 1fr auto; align-items: center; gap: 10px; font-size: 13px; }
+.sp-ml { color: var(--vellum); }
+.sp-mv { color: var(--dusk); white-space: nowrap; }
+.sp-track { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.sp-track i { display: block; height: 100%; border-radius: 3px; background: var(--lamp); min-width: 0; }
+.sp-budget .sp-meter { grid-template-columns: 106px 1fr auto; }
+
+.sp-chart { display: grid; gap: 4px; }
+.sp-chart-head { display: flex; justify-content: space-between; }
+.sp-ct { font-size: 12.5px; color: var(--quiet); }
+.sp-plot { position: relative; }
+.sp-svg { display: block; width: 100%; height: 64px; overflow: visible; }
+.sp-svg path, .sp-svg rect, .sp-svg text { stroke: none; }
+.sp-base { stroke: var(--line); stroke-width: 1; fill: none; }
+.sp-bar { fill: var(--lamp); opacity: 0.55; }
+.sp-bar.today { opacity: 1; }
+.sp-tiplabel { position: absolute; right: 0; font-size: 11.5px; font-weight: 500; line-height: 1; color: var(--vellum); white-space: nowrap; pointer-events: none; }
+.sp-hit { fill: transparent; cursor: default; }
+.sp-hit:hover { fill: rgba(236, 230, 216, 0.04); }
+.sp-axis { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--quiet); }
+.sp-chart.empty .sp-svg { opacity: 0.6; }
+.sp-tip {
+  position: absolute; bottom: calc(100% + 4px); transform: translateX(-50%);
+  display: grid; gap: 1px; padding: 7px 10px; border-radius: 9px;
+  background: #0E1117; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(236, 230, 216, 0.08);
+  font-size: 12.5px; color: var(--dusk); white-space: nowrap; pointer-events: none; z-index: 2;
+}
+.sp-tip b { color: var(--vellum); font-weight: 500; }
+.sp-tip.flip { transform: translateX(-85%); }
+
+.sp-budget-edit { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 12px; }
+.sp-field {
+  justify-self: start; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px;
+  border-radius: 9px; background: var(--well); border: 1px solid var(--line); color: var(--dusk);
+}
+.sp-field:focus-within { border-color: rgba(var(--lamp-rgb), 0.7); }
+.sp-field input {
+  width: 72px; border: 0; outline: 0; background: transparent; color: var(--vellum);
+  font: 14px "Alegreya Sans", system-ui, sans-serif; font-variant-numeric: lining-nums tabular-nums;
+}
+.sp-check { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--vellum); cursor: pointer; }
+.sp-check input { accent-color: var(--lamp); width: 15px; height: 15px; margin: 0; }
+.sp-note { margin: 0; font-size: 12.5px; color: var(--quiet); }
+.sp-note a { color: var(--lamp); text-underline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+table.sr-only { display: block; } /* a table ignores height and overflow, so it would make the page taller */
+
+.sp.compact { gap: 12px; }
+.sp.compact .sp-v { font-size: 19px; }
+.sp-by { display: grid; gap: 4px; }
+.sp-byrow { display: grid; grid-template-columns: 72px 1fr auto; gap: 10px; font-size: 13px; }
+.sp-bys { color: var(--dusk); }

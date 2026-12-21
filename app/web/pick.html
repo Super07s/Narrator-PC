@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pick text to read</title>
+<link rel="stylesheet" href="pick.css">
+<script type="module" src="pick.js"></script>
+</head>
+<body>
+  <img id="shot" alt="" draggable="false">
+  <div id="veil"></div>
+  <canvas id="ink"></canvas>
+  <div class="hint" id="hint" role="status">
+    <span class="dot" id="dot" aria-hidden="true"></span>
+    <span class="text" id="hintText">Finding the words on your screen…</span>
+    <button type="button" class="cancel" id="cancel">Cancel <kbd>Esc</kbd></button>
+  </div>
+</body>
+</html>

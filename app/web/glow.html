@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Narrator highlight</title>
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  .band, .word { position: absolute; pointer-events: none; box-sizing: border-box; }
+  .band { border-radius: 5px; background: var(--line); }
+  .word {
+    border-radius: 4px;
+    background: var(--word-fill);
+    box-shadow: 0 0 0 1.5px var(--word), 0 0 14px var(--word-glow);
+    transition: left 90ms ease-out, top 90ms ease-out, width 90ms ease-out, height 90ms ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) { .word { transition: none; } }
+</style>
+<script type="module" src="glow.js"></script>
+</head>
+<body></body>
+</html>

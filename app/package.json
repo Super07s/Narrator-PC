@@ -1,0 +1,9 @@
+{
+  "name": "narrator",
+  "productName": "Narrator",
+  "version": "1.0.0",
+  "description": "Narrator for PC: read any text on your screen aloud",
+  "main": "main.js",
+  "author": "Sonic",
+  "private": true
+}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Narrator</title>
+<link rel="stylesheet" href="player.css">
+<link rel="stylesheet" href="spend.css">
+<link rel="stylesheet" href="themes.css">
+<script type="module" src="player.js"></script>
+</head>
+<body>
+<main class="card" id="card" aria-label="Narrator">
+  <header class="bar" id="grip" title="Drag to move">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="name">Narrator</span>
+    <button class="voice-chip" id="voiceChip" type="button" aria-expanded="false" aria-controls="drawer" title="Choose voice">
+      <span class="spark" aria-hidden="true"></span>
+      <span id="voiceName">Heart</span>
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
+    </button>
+    <span class="status" id="status" role="status"></span>
+    <span class="spacer"></span>
+    <button class="spend-pill" id="spendBtn" type="button" hidden aria-expanded="false" aria-controls="spendPanel">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="5" rx="5.2" ry="2.3" /><path d="M2.8 5v3c0 1.3 2.3 2.3 5.2 2.3s5.2-1 5.2-2.3V5M2.8 8v3c0 1.3 2.3 2.3 5.2 2.3s5.2-1 5.2-2.3V8" /></svg>
+      <span id="spendText"></span>
+    </button>
+    <span class="tools">
+      <button class="icon" id="pickBtn" type="button" title="Pick text from the screen">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5h9M3.5 8.5h5.5M3.5 12h3" /><path d="M10.6 9.6l6.2 2.3-2.7 1.1 1.9 3.2-1.4.8-1.9-3.2-2.1 2z" /></svg>
+      </button>
+      <button class="icon" id="textBtn" type="button" aria-pressed="false" title="Show the full text">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 8.5h12M4 12h12M4 15.5h7" /></svg>
+      </button>
+      <button class="icon" id="miniBtn" type="button" title="Make the player small">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l8.5 8.5M14 8.5v5.5H8.5" /></svg>
+      </button>
+      <button class="icon" id="closeBtn" type="button" title="Stop and close">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" /></svg>
+      </button>
+    </span>
+  </header>
+
+  <div class="mini" id="mini" title="Drag to move">
+    <span class="handle" aria-hidden="true"></span>
+    <div class="orb">
+      <svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle class="ring-track" cx="26" cy="26" r="24" /><circle class="ring-fill" id="ringFill" cx="26" cy="26" r="24" /></svg>
+      <button class="lantern" id="miniPlay" type="button" aria-label="Play">
+        <span class="halo" aria-hidden="true"></span>
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.2 12z" /></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5h2.8v13H8zM13.2 5.5H16v13h-2.8z" /></svg>
+        <span class="spin" aria-hidden="true"></span>
+      </button>
+    </div>
+    <button class="icon" id="expandBtn" type="button" title="Show the full player">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 15L6.5 6.5M6 11.5V6h5.5" /></svg>
+      <span class="badge" id="miniBadge" hidden></span>
+    </button>
+    <button class="icon" id="miniClose" type="button" title="Stop and close">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" /></svg>
+    </button>
+  </div>
+
+  <section class="now" id="now"></section>
+
+  <div class="loading" id="loading" hidden>
+    <span id="loadingText">Preparing the voice</span>
+    <div class="loadbar"><i id="loadFill"></i></div>
+  </div>
+
+  <section class="transcript" id="transcript" hidden></section>
+
+  <div class="progress">
+    <div class="track" id="track" title="Jump to a point"><div class="fill" id="fill"><svg class="wave" viewBox="0 0 440 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 L0 6.00 L4 9.23 L8 8.00 L12 4.00 L16 2.77 L20 6.00 L24 9.23 L28 8.00 L32 4.00 L36 2.77 L40 6.00 L44 9.23 L48 8.00 L52 4.00 L56 2.77 L60 6.00 L64 9.23 L68 8.00 L72 4.00 L76 2.77 L80 6.00 L84 9.23 L88 8.00 L92 4.00 L96 2.77 L100 6.00 L104 9.23 L108 8.00 L112 4.00 L116 2.77 L120 6.00 L124 9.23 L128 8.00 L132 4.00 L136 2.77 L140 6.00 L144 9.23 L148 8.00 L152 4.00 L156 2.77 L160 6.00 L164 9.23 L168 8.00 L172 4.00 L176 2.77 L180 6.00 L184 9.23 L188 8.00 L192 4.00 L196 2.77 L200 6.00 L204 9.23 L208 8.00 L212 4.00 L216 2.77 L220 6.00 L224 9.23 L228 8.00 L232 4.00 L236 2.77 L240 6.00 L244 9.23 L248 8.00 L252 4.00 L256 2.77 L260 6.00 L264 9.23 L268 8.00 L272 4.00 L276 2.77 L280 6.00 L284 9.23 L288 8.00 L292 4.00 L296 2.77 L300 6.00 L304 9.23 L308 8.00 L312 4.00 L316 2.77 L320 6.00 L324 9.23 L328 8.00 L332 4.00 L336 2.77 L340 6.00 L344 9.23 L348 8.00 L352 4.00 L356 2.77 L360 6.00 L364 9.23 L368 8.00 L372 4.00 L376 2.77 L380 6.00 L384 9.23 L388 8.00 L392 4.00 L396 2.77 L400 6.00 L404 9.23 L408 8.00 L412 4.00 L416 2.77 L420 6.00 L424 9.23 L428 8.00 L432 4.00 L436 2.77 L440 6.00" /></svg></div></div>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="controls">
+    <div class="transport">
+      <button class="icon step" id="prevBtn" type="button" title="Previous sentence (←)">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path class="solid" d="M14.5 4.8v10.4L7 10z" /><path d="M5 4.5v11" /></svg>
+      </button>
+      <button class="lantern" id="playBtn" type="button" aria-label="Play">
+        <span class="halo" aria-hidden="true"></span>
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.2 12z" /></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5h2.8v13H8zM13.2 5.5H16v13h-2.8z" /></svg>
+        <span class="spin" aria-hidden="true"></span>
+      </button>
+      <button class="icon step" id="nextBtn" type="button" title="Next sentence (→)">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path class="solid" d="M5.5 4.8v10.4L13 10z" /><path d="M15 4.5v11" /></svg>
+      </button>
+    </div>
+    <div class="sliders">
+      <label class="slider">
+        <span class="lbl">Speed</span>
+        <output id="rateOut" for="rate">1.00×</output>
+        <input type="range" id="rate" min="0.5" max="2" step="0.05" value="1">
+      </label>
+      <label class="slider">
+        <span class="lbl">Volume</span>
+        <output id="volOut" for="vol">85%</output>
+        <input type="range" id="vol" min="0" max="1" step="0.01" value="0.85">
+      </label>
+    </div>
+  </div>
+
+  <div class="notice" id="notice" hidden role="alert">
+    <p id="noticeText"></p>
+    <div class="acts" id="noticeActs" hidden></div>
+    <button type="button" class="x" id="noticeX" aria-label="Dismiss">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" /></svg>
+    </button>
+  </div>
+
+  <section class="drawer" id="drawer" hidden aria-label="Voices">
+    <div class="drawer-head">
+      <div class="tabs" role="tablist" aria-label="Voice type">
+        <button type="button" role="tab" id="tabFree" aria-selected="true">Free</button>
+        <button type="button" role="tab" id="tabGemini" aria-selected="false">Gemini</button>
+        <button type="button" role="tab" id="tabGrok" aria-selected="false">Grok</button>
+      </div>
+      <button type="button" class="link" id="drawerDone">Done</button>
+    </div>
+    <div class="styles" id="styles" hidden>
+      <div class="styles-head">
+        <span>Delivery</span>
+        <button type="button" class="link small" id="styleEdit">Write your own</button>
+      </div>
+      <div class="chips" id="styleChips"></div>
+    </div>
+    <div class="setup" id="setup" hidden>
+      <p id="setupText">Gemini voices act out the story with real emotion. They need a free key from Google, which takes about two minutes to get.</p>
+      <button type="button" class="primary-btn" id="setupBtn">Set up Gemini</button>
+    </div>
+    <div class="voices" id="voices"></div>
+    <p class="drawer-foot" id="drawerFoot" hidden></p>
+  </section>
+
+  <section class="drawer spend-panel" id="spendPanel" hidden aria-labelledby="spendTitle">
+    <div class="drawer-head">
+      <span class="panel-title" id="spendTitle">Spending</span>
+      <button type="button" class="link" id="spendDone">Done</button>
+    </div>
+    <div class="spend-body" id="spendBody"></div>
+  </section>
+</main>
+</body>
+</html>

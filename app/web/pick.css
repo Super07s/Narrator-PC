@@ -1,0 +1,96 @@
+@font-face {
+  font-family: "Narrator Sans";
+  font-weight: 500;
+  src: url("/fonts/alegreya-sans-latin-500-normal.woff2") format("woff2");
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body.on-word { cursor: pointer; }
+
+#shot, #veil, #ink {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+#shot { object-fit: fill; opacity: 0; transition: opacity 0.12s; }
+#shot.loaded { opacity: 1; }
+#veil { background: rgba(8, 10, 16, 0.22); pointer-events: none; }
+#ink { pointer-events: none; }
+
+.hint {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  padding: 7px 7px 7px 14px;
+  border-radius: 14px;
+  background: #1B1F2A;
+  color: #ECE6D8;
+  font: 500 15px/1.3 "Narrator Sans", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 28px rgba(6, 9, 16, 0.45), 0 0 0 1px rgba(236, 230, 216, 0.1);
+  animation: drop 0.16s ease-out;
+  cursor: default;
+}
+.hint.flash { box-shadow: 0 10px 28px rgba(6, 9, 16, 0.45), 0 0 0 1.5px #F2B544; }
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #F2B544;
+  box-shadow: 0 0 0 3px rgba(242, 181, 68, 0.18);
+}
+.dot.busy { animation: pulse 1s ease-in-out infinite; }
+.text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cancel {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 7px 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: #262C3A;
+  color: #ECE6D8;
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.cancel:hover { background: #2E3545; }
+.cancel:focus-visible { outline: 1.5px solid rgba(242, 181, 68, 0.45); outline-offset: 1px; }
+kbd {
+  display: inline-block;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: #1B1F2A;
+  color: #B9B2A3;
+  font: 500 11.5px/1 "Narrator Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+@keyframes drop {
+  from { opacity: 0; transform: translate(-50%, -6px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@keyframes pulse {
+  50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hint, .dot.busy { animation: none; }
+  #shot { transition: none; }
+}

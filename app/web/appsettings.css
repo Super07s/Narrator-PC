@@ -1,0 +1,22 @@
+.app-lead { margin: 0 0 14px; }
+.app-keys div { grid-template-columns: 190px 1fr; }
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--well);
+  color: var(--vellum);
+  cursor: pointer;
+}
+.keycap:hover { border-color: #46506A; }
+.keycap:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+.keycap.recording { border-color: var(--lamp); box-shadow: 0 0 0 3px rgba(242, 181, 68, 0.16); }
+.keycap .rec { padding: 0 6px; font-size: 14px; color: var(--lamp); }
+.keycap.off kbd { color: var(--quiet); background: transparent; box-shadow: none; }
+.keycap.bad { border-color: var(--bad); }
+.app-warn { color: var(--bad); }
+#resetKeys { margin-top: 4px; }

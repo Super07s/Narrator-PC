@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narrator settings</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="options.css">
+<link rel="stylesheet" href="spend.css">
+<script type="module" src="options.js"></script>
+<link rel="stylesheet" href="app/appsettings.css">
+<script type="module" src="app/appsettings.js"></script>
+</head>
+<body>
+<main>
+  <header class="top">
+    <span class="mark" aria-hidden="true"></span>
+    <h1>Narrator settings</h1>
+  </header>
+
+  <section aria-labelledby="gem-h" class="block" id="gemini">
+    <h2 id="gem-h">Gemini voices</h2>
+    <p class="lead">Gemini voices act out the story with real emotion: tense scenes sound tense, and a <em>*sigh*</em> becomes a real sigh. They come from Google and need a key, which is free to get.</p>
+
+    <ol class="steps">
+      <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with your Google account.</li>
+      <li>Select <b>Create API key</b>. If it asks about a project, keep the one it suggests.</li>
+      <li>Copy the key and paste it here.</li>
+    </ol>
+
+    <label class="field-label" for="key">Your Gemini key</label>
+    <div class="keyrow">
+      <div class="keybox">
+        <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key">
+        <button type="button" class="ghost" id="showKey" aria-pressed="false">Show</button>
+      </div>
+      <button type="button" class="primary" id="saveKey">Save and test</button>
+    </div>
+    <p class="status" id="keyStatus" role="status"></p>
+    <button type="button" class="link" id="removeKey" hidden>Remove key</button>
+
+    <div class="sub">
+      <h3>Voice model</h3>
+      <div class="seg" role="radiogroup" aria-label="Voice model">
+        <label><input type="radio" name="model" value="flash"><span>Flash</span></label>
+        <label><input type="radio" name="model" value="lite"><span>Flash-Lite</span></label>
+      </div>
+      <p class="note" id="modelNote"></p>
+    </div>
+
+    <div class="sub" id="limit">
+      <h3>When Gemini’s daily allowance runs out</h3>
+      <div class="seg three" role="radiogroup" aria-label="When Gemini’s daily allowance runs out">
+        <label><input type="radio" name="onLimit" value="grok"><span>Switch to Grok</span></label>
+        <label><input type="radio" name="onLimit" value="switch"><span>Switch to my free voice</span></label>
+        <label><input type="radio" name="onLimit" value="ask"><span>Pause and ask me</span></label>
+      </div>
+      <p class="note" id="limitNote"></p>
+    </div>
+
+    <div class="sub" id="delivery">
+      <h3>Delivery</h3>
+      <p class="note">How the narrator should sound. This guides the voice and is never read out. You can also switch it in the player.</p>
+      <div class="chips" id="styleChips"></div>
+      <div id="customBox" hidden>
+        <label class="field-label" for="custom">Your own delivery</label>
+        <textarea id="custom" rows="3" placeholder="For example: a gravelly old sailor telling ghost stories by the fire, slow and conspiratorial"></textarea>
+      </div>
+      <p class="preview-line" id="stylePreview"></p>
+    </div>
+
+    <p class="privacy">Your key is stored only on this PC (locked to your Windows account) and is sent only to Google. On Google’s free tier, Google may use what you send to improve its products. On the paid tier (from a $5 top-up in AI Studio) it doesn’t.</p>
+  </section>
+
+  <section aria-labelledby="grok-h" class="block" id="grok">
+    <h2 id="grok-h">Grok voices</h2>
+    <p class="lead">Grok voices from xAI are expressive too, and they have no daily limit. You pay as you go from credits you buy in advance: about 80¢ for an hour of listening. Use Grok as your main voice, or only when Gemini runs out for the day.</p>
+
+    <ol class="steps">
+      <li>Open <a href="https://console.x.ai" target="_blank" rel="noopener">console.x.ai</a> and sign in, or create an xAI account.</li>
+      <li>Under <b>Billing</b>, add some prepaid credits. A few dollars lasts a long time.</li>
+      <li>Open <b>API Keys</b> and select <b>Create API key</b>. Copy the key (it starts with <code>xai-</code>) and paste it here.</li>
+    </ol>
+
+    <label class="field-label" for="grokKey">Your Grok key</label>
+    <div class="keyrow">
+      <div class="keybox">
+        <input id="grokKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key">
+        <button type="button" class="ghost" id="showGrokKey" aria-pressed="false">Show</button>
+      </div>
+      <button type="button" class="primary" id="saveGrokKey">Save and test</button>
+    </div>
+    <p class="status" id="grokStatus" role="status"></p>
+    <button type="button" class="link" id="removeGrokKey" hidden>Remove key</button>
+
+    <p class="privacy">Your key is stored only on this PC (locked to your Windows account) and is sent only to xAI. Grok reads the text exactly; it doesn’t take delivery notes, so the Delivery setting above is for Gemini only.</p>
+  </section>
+
+  <section aria-labelledby="spend-h" class="block" id="spending">
+    <h2 id="spend-h">Spending</h2>
+    <div id="spendBody"></div>
+    <p class="note spend-note">On the free tier, Google allows 10 Gemini requests a day for each voice model; the first paid tier allows 100. The count resets at midnight Pacific time, which is <span id="resetLocal">08:00</span> for you. On the free tier Narrator uses one request for most passages and two for very long ones, and saves audio so reading the same passage again is free. Grok has no daily limit and charges by the character. On Gemini’s paid tier you can also set a hard monthly cap on Google’s side, on the Spend page.</p>
+  </section>
+
+  <section aria-labelledby="free-h" class="block">
+    <h2 id="free-h">Free voice</h2>
+    <p class="lead">Runs on your own computer with no limits. Narrator also uses it whenever the other voices can’t read.</p>
+    <h3>Where it runs</h3>
+    <div class="seg three" role="radiogroup" aria-label="Where the free voice runs">
+      <label><input type="radio" name="engine" value="auto"><span>Auto</span></label>
+      <label><input type="radio" name="engine" value="gpu"><span>Graphics card</span></label>
+      <label><input type="radio" name="engine" value="cpu"><span>Processor</span></label>
+    </div>
+    <p class="note" id="engineNote"></p>
+  </section>
+
+  <section aria-labelledby="look-h" class="block" id="look">
+    <h2 id="look-h">Player look</h2>
+    <p class="lead">Pick how the player looks. It changes straight away, on every page.</p>
+    <div class="looks" role="radiogroup" aria-labelledby="look-h">
+      <label class="look"><input type="radio" name="theme" value="classic"><span class="lk-prev lk-classic" aria-hidden="true"><i></i><b></b></span><span class="lk-name">Classic</span><span class="lk-desc">Night blue and lamplight gold</span></label>
+      <label class="look"><input type="radio" name="theme" value="quest"><span class="lk-prev lk-quest" aria-hidden="true"><i></i><b></b></span><span class="lk-name">Quest Log</span><span class="lk-desc">An RPG dialogue box</span></label>
+      <label class="look"><input type="radio" name="theme" value="deck"><span class="lk-prev lk-deck" aria-hidden="true"><i></i><b></b></span><span class="lk-name">Tape Deck</span><span class="lk-desc">A little piece of hardware</span></label>
+      <label class="look"><input type="radio" name="theme" value="expressive"><span class="lk-prev lk-expressive" aria-hidden="true"><i></i><b></b></span><span class="lk-name">Expressive</span><span class="lk-desc">Bold shapes that move</span></label>
+      <label class="look"><input type="radio" name="theme" value="dots"><span class="lk-prev lk-dots" aria-hidden="true"><i></i><b></b></span><span class="lk-name">Dot Matrix</span><span class="lk-desc">Black, white and one red dot</span></label>
+    </div>
+  </section>
+
+  <section aria-labelledby="read-h" class="block">
+    <h2 id="read-h">Reading</h2>
+    <label class="toggle"><input type="checkbox" id="showButton"><span class="sw" aria-hidden="true"></span><span>Show the Read button when I highlight text</span></label>
+    <label class="toggle"><input type="checkbox" id="follow"><span class="sw" aria-hidden="true"></span><span>Scroll the page to follow along</span></label>
+    <label class="toggle"><input type="checkbox" id="clickJump"><span class="sw" aria-hidden="true"></span><span>Click a word on the page to jump to it</span></label>
+    <label class="toggle"><input type="checkbox" id="soundTags"><span class="sw" aria-hidden="true"></span><span>Turn <em>*sighs*</em>, <em>*laughs*</em> and <em>*gasps*</em> into real sounds (Gemini and Grok voices)</span></label>
+    <p class="note">Some sites stop you highlighting their text. On Isekai Zero and KageSekai, Narrator tries to let you highlight anyway; for other sites, switch that on from the Narrator button in the toolbar. If highlighting still won’t work, use <b>Pick text to read</b> (<kbd>Alt</kbd><kbd>Shift</kbd><kbd>S</kbd>), which works everywhere.</p>
+  </section>
+
+  <section aria-labelledby="keys-h" class="block">
+    <h2 id="keys-h">Shortcuts</h2>
+    <dl class="keys">
+      <div><dt><kbd>Alt</kbd><kbd>Shift</kbd><kbd>R</kbd></dt><dd>Read the highlighted text, or pick text if nothing is highlighted</dd></div>
+      <div><dt><kbd>Alt</kbd><kbd>Shift</kbd><kbd>S</kbd></dt><dd>Pick text to read: click the first word, then the last</dd></div>
+      <div><dt><kbd>Alt</kbd><kbd>Shift</kbd><kbd>P</kbd></dt><dd>Play or pause</dd></div>
+      <div><dt><kbd>Space</kbd></dt><dd>Play or pause, in the player</dd></div>
+      <div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Skip sentences, in the player</dd></div>
+    </dl>
+    <button type="button" class="link" id="shortcuts">Change shortcuts</button>
+  </section>
+</main>
+</body>
+</html>
