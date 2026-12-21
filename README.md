@@ -4,6 +4,8 @@ Narrator reads any text on your Windows screen aloud. You can select text in any
 
 It uses natural voices: a free voice that runs on your own PC, or expressive Gemini and Grok voices if you add your own key.
 
+Only need it in Chrome or Edge? There's also the **[Narrator browser extension](https://github.com/Super07s/Narrator-Extension)**.
+
 ![The five player looks](docs/looks.png)
 
 ## Download and install
@@ -137,7 +139,7 @@ How it's put together:
 - `app/main.js`: the app. It creates the tray icon, shortcuts and windows, reads selections, handles screen picking and the on-screen highlight.
 - `app/helper.ps1`: a small hidden Windows PowerShell helper. It reads the selection through UI Automation, presses Ctrl+C when an app won't share its selection, and runs Windows' built-in text recognition.
 - `app/web/`: the pick screen, the on-screen highlight and the app's settings section.
-- `app/ext/`: the player, voice engine and settings page, shared with the Narrator browser extension.
+- `app/ext/`: the player, voice engine and settings page, shared with the [Narrator browser extension](https://github.com/Super07s/Narrator-Extension).
 - `engine-src/engine.readable.js`: a readable copy of the voice engine.
 - `test/`: end-to-end tests that run the app with a stand-in for the Windows helper (`npm test` on Linux needs Xvfb).
 
